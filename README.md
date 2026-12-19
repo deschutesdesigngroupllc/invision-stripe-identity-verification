@@ -1,23 +1,57 @@
 # Stripe Identity Verification
 
-Upgrade your Invision Community website with our revolutionary member verification application. Designed to enhance member reputation and instill confidence, this easy-to-use app brings verification to life. Powered by Stripe Identity, it offers a seamless verification process that empowers your members. With a simple verification checkmark displayed next to their names, your community gains a new level of trust and credibility. Take it a step further by configuring Stripe Identity Verification to automatically add verified members to special groups, fostering exclusivity and engagement. Elevate your website's user experience effortlessly with this plug-and-play app that will transform your community interactions.
+Stripe Identity Verification is an Invision Community application by Deschutes Design Group LLC that lets members verify their identity with [Stripe Identity](https://stripe.com/identity). A member starts a document verification session from the community; when Stripe reports the session as verified, the member is marked as verified, receives a notification, and a configurable verification icon is shown next to their name. Verified members can optionally be added to one or more member groups.
 
-Read more on [Stripe Identity](https://www.stripe.com/identity).
+## Features
 
-Visit [Deschutes Design Group LLC](https://www.deschutesdesigngroup.com) for a working example.
+- Identity verification through Stripe Identity document verification sessions, started from the user bar.
+- Webhook endpoint (`POST /stripeverification/webhook`) that processes Stripe's `identity.verification_session.verified` event and verifies the signature with your webhook secret.
+- Verification icon shown in the user bar and on profile headers, with a configurable Font Awesome icon and color.
+- Optional secondary groups that verified members are added to (and removed from when unverified).
+- Moderator CP "Verifications" tab listing verification requests, with moderator permissions to control access.
+- Member notifications and emails when a verification status changes.
+- Optional Commerce integration: require an active Commerce subscription for a member's verified status to be shown.
 
-**[Community Forums](https://community.deschutesdesigngroup.com)**
+## Requirements
 
-**[Support](https://www.deschutesdesigngroup.com/support)**
+- Invision Community 4 (the app uses the 4.x application and hook system).
+- PHP 8.0 or later.
+- A [Stripe](https://stripe.com) account with Stripe Identity enabled.
+- A valid license key for this application from Deschutes Design Group LLC.
+- Optional: Invision Community Commerce, for the subscription integration.
 
-## Installation Instructions
+## Installation
 
-1. Begin by downloading the Stripe Identity Verification application from the Invision Community marketplace.
-2. Create a Stripe account and log in to your dashboard to access the necessary settings.
-3. Sign up for Stripe Identity within your Stripe dashboard.
-4. Return to your Invision Community platform and generate an API Rest key that has access to the Stripe Identity Verification webhook endpoint. Make sure to enable Logs for better debugging if needed.
-5. Retrieve your API webhook URL. You can find it by navigating to the REST API Reference and locating the Stripe Identity Verification webhook endpoint. The URL will be displayed at the top of the documentation. Remember to append your API Rest key to the end of the URL, like this: https://your-invision-community/api/stripeverification/webhook?key=xxxxx.
-6. Go back to your Stripe dashboard and access the Developers area. Add a new webhook and provide your API webhook URL from Invision Community. Make sure to listen only to the "identity.verification_session.verified" event.
-7. Once the webhook is created, copy and paste the Signing secret into the Webhook Secret section of the Stripe Identity Verification settings in your Invision Community.
-8. Retrieve your Publishable and Secret Key from the Developers API keys section in Stripe. Enter them into the corresponding fields in your Invision Community settings.
-9. Save your Invision Community settings to finalize the setup process. You cannot initiate a verification using the checkmark at the top of your Invision Community homepage.
+1. Get the application from the Invision Community Marketplace or from Deschutes Design Group LLC.
+2. In the AdminCP, go to **System > Site Features > Applications** and install the application's `.tar` file.
+
+## Configuration
+
+### Stripe and webhook setup
+
+1. Create a Stripe account and enable Stripe Identity in the Stripe Dashboard.
+2. In the AdminCP, go to **System > REST & OAuth > API Keys** and create a REST API key that has access to the Stripe Identity Verification webhook endpoint. Enabling logging for the key helps with debugging.
+3. Build your webhook URL from the REST API reference for the endpoint and append your API key, for example: `https://your-community.com/api/stripeverification/webhook?key=xxxxx`.
+4. In the Stripe Dashboard, go to **Developers > Webhooks**, add an endpoint with that URL, and listen only to the `identity.verification_session.verified` event.
+5. Copy the webhook's signing secret, and your publishable and secret API keys from **Developers > API keys**.
+
+### Application settings
+
+In the AdminCP, go to **Stripe Verification > System > Settings**:
+
+- **License Settings**: your application license key. The key is validated when you save it.
+- **Stripe Settings**: Publishable Key, Secret Key, and Webhook Secret.
+- **Icon Settings**: the Font Awesome icon class (default `fa fa-solid fa-circle-check`) and the icon color.
+- **Verification Settings**: the group or groups that verified members are added to.
+- **Commerce Settings** (shown only when Commerce is enabled): enable the Commerce integration and choose the subscription a member must hold for their verified status to be shown.
+- **Debug Data**: read-only license status information for support. The sidebar also has actions to refresh or reset the license data.
+
+After saving, members can start a verification from the verification icon in the user bar.
+
+## Support
+
+For support, visit [https://deschutesdesigngroup.com](https://deschutesdesigngroup.com).
+
+## License
+
+This is source-available software, free to use. You may install and run it on your own sites and contribute improvements back through issues and pull requests. You may not copy, redistribute, resell, or use any part of it in other works without written permission from Deschutes Design Group LLC. See [LICENSE.md](LICENSE.md) for the full terms.
